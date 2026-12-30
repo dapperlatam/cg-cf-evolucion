@@ -47,8 +47,10 @@ async function loadEnt() {
 async function load() {
   const r = await fetch('/api/data', { cache: 'no-store' });
   if (r.status === 401) return false;
-  D = await r.json(); derive(); return true;
+  D = await r.json(); derive(); lastLoad = Date.now(); return true;
 }
+let lastLoad = 0;
+document.addEventListener('visibilitychange', async () => { if (document.visibilityState === 'visible' && D && Date.now() - lastLoad > 300000) { if (await load()) { applyLang(); renderCurrent(); } } });
 async function boot() {
   applyLang(); setTheme(document.documentElement.dataset.theme);
   if (await load()) { showApp(); } else { $('#login').classList.remove('hidden'); }
@@ -76,7 +78,7 @@ function applyLang() {
   $('#chatIn').placeholder = t('chat_ph');
   $('#logoutBtn').title = t('exit');
   $('#secTitle').textContent = secTitle();
-  if (D) $('#updated').textContent = `${t('updated')} ${fmtDate(D.generated)}`;
+  if (D) $('#updated').innerHTML = D.live ? `<span class="live"></span>${t('live')}` : `${t('updated')} ${fmtDate(D.generated)}`;
 }
 function setLang(l) { lang = l; localStorage.setItem('dp_lang', l); applyLang(); if (D) renderAll(); }
 $$('.seg button[data-l]').forEach(b => b.onclick = () => setLang(b.dataset.l));
