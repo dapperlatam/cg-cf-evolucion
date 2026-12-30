@@ -277,3 +277,4 @@ td .small{color:var(--muted);font-size:12px}
 }
 
 .grid>*,.card,.tw{min-width:0}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5BC196;margin-right:8px;box-shadow:0 0 0 3px #5BC19633}
