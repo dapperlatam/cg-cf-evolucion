@@ -2,7 +2,7 @@
 """Construye data/data.json a partir de los CSV exportados del Google Sheet.
 
 Uso:  python3 scripts/build_data.py
-Entradas (data/source/): Fuentes.csv, Medios.csv, Paises.csv  (Archivo > Descargar > CSV de cada hoja)
+Entradas (data/source/): Fuentes.csv, Medios.csv, Paises.csv, Problemas.csv  (Archivo > Descargar > CSV de cada hoja)
 """
 import csv, json, os, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -39,21 +39,32 @@ for p in paises:
     if not n: continue
     iso2, num = GEO.get(n, ('', 0))
     countries.append({'name': n, 'name_en': EN.get(n, n), 'region': p['Región'], 'region_en': REGION_EN.get(p['Región'], p['Región']),
-        'status': p['Estado de despliegue'], 'launch': iso(p['Fecha de lanzamiento']), 'iso2': iso2, 'num': num,
+        'status': p['Estado de despliegue'], 'launch': iso(p['Fecha de lanzamiento']), 'eta': iso(p.get('Fecha estimada de lanzamiento', '')), 'iso2': iso2, 'num': num,
         'media': medios_n.get(n, 0)})
 
+NOVIABLE = {c['name'] for c in countries if c['status'] == 'No viable'}
+LINES = {'Public Affairs': 'pa', 'Seguridad': 'sec'}
 sources = []
 for r in fuentes:
-    if r['Línea de negocio'] != 'Public Affairs' or r['Estado de la fuente'] == 'Sin fuente': continue
+    line = LINES.get(r['Línea de negocio'])
+    if not line or r['Estado de la fuente'] == 'Sin fuente' or r['País'] in NOVIABLE: continue
     links = [r['Enlace']] if r['Enlace'] else []
     links += [x for x in r['Enlaces adicionales'].split('\n') if x]
-    sources.append({'id': r['ID'], 'country': r['País'], 'level': r['Nivel'], 'sub': r['Subnacional'],
+    sources.append({'id': r['ID'], 'line': line, 'country': r['País'], 'level': r['Nivel'], 'sub': r['Subnacional'],
         'component': r['Componente'], 'type': r['Tipo de contenido'], 'body': r['Cuerpo'], 'name': r['Nombre de la fuente'],
         'entity': r['Entidad'], 'gran': r['Granularidad'], 'links': links, 'status': r['Estado de la fuente'],
         'notes': r['Notas'], 'from_avail': iso(r['Información disponible desde']), 'from_dapper': iso(r['Información en Dapper desde']),
         'reason': r['Motivo de la cobertura reducida']})
 
-out = {'generated': datetime.date.today().isoformat(), 'countries': countries, 'sources': sources}
+problems = []
+for r in rows('Problemas.csv'):
+    if not r['ID de la fuente'].strip(): continue
+    problems.append({'id': r['ID de la fuente'], 'line': LINES.get(r['Línea de negocio'], 'pa'), 'country': r['País'], 'source': r['Fuente'], 'link': r['Enlace'],
+        'start': iso(r['Fecha de inicio del problema']), 'eta': iso(r['Fecha estimada de solución']), 'resolved': iso(r['Fecha de resolución']),
+        'desc': r['Descripción del problema'], 'owner': r['Encargado'], 'issue': r['Issue de solución (Linear)'],
+        'issue_status': r['Estado del issue'] or 'En proceso'})
+
+out = {'generated': datetime.date.today().isoformat(), 'countries': countries, 'sources': sources, 'problems': problems}
 with open(os.path.join(ROOT, 'data', 'data.json'), 'w', encoding='utf-8') as f:
     json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
-print(len(countries), 'países,', len(sources), 'filas de fuentes')
+print(len(countries), 'países,', len(sources), 'filas de fuentes,', len(problems), 'problemas')
