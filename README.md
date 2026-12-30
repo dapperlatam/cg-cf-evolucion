@@ -22,3 +22,17 @@ La página no muestra datos sin sesión: `/api/data` responde 401 hasta que se i
 
 ## Chat
 El botón flotante ya existe. `api/chat.js` es un marcador de posición: ahí se conectará el LLM.
+
+
+## Actualización (30/12/2026)
+- Logos reales en `public/` (blanco sobre fondo oscuro, morado sobre claro).
+- Menú con dos líneas: Public Affairs y Security, cada una con Cobertura geográfica, Cobertura de fuentes y Salud de las fuentes.
+- La hoja **Problemas** del Sheet alimenta el monitoreo de problemas: exporta también `data/source/Problemas.csv` junto a Fuentes, Medios y Países y corre `python3 scripts/build_data.py`.
+- Países: la columna `Fecha estimada de lanzamiento` alimenta la tarjeta "Próximos lanzamientos".
+- Los países "No viable" no aparecen con fuentes (se excluyen en `build_data.py`).
+- Mapa mundi: `public/vendor/world50.json` (Natural Earth 50m).
+
+## Entidades únicas desde Postgres (solo lectura)
+`api/entities.js` ejecuta el conteo por país y la lista de entidades (explorador descargable) (entidades con actos administrativos y/o consultas públicas; las que no tienen registros no se cuentan) y lo cachea 1 hora. Variables de entorno en Vercel (todas tipo Secret):
+`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`. Opcional: `DB_CREDENTIALS` (el JSON completo del Secret Manager, alternativa a las cinco anteriores) y `DB_SSL=false` si la base no usa SSL.
+Sin credenciales el dashboard sigue funcionando y muestra las entidades de la hoja de fuentes.
