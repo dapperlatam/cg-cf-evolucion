@@ -52,7 +52,8 @@ a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
 .nav.active{background:#ffffff1f;opacity:1;font-weight:600}
 .nav svg{width:20px;height:20px;flex:none}
 .collapsed .nav span,.collapsed .wordmark small{display:none}
-.side-foot{margin-top:auto;font-size:12px;opacity:.55;padding:8px 12px;white-space:nowrap}
+.side-foot{margin-top:auto;font-size:12px;padding:8px 12px;line-height:1.5}
+.side-foot>div:first-child{opacity:.7}.side-foot .upd{opacity:.55;margin-bottom:8px}.side-foot .btn.ghost{color:#fff;border-color:#ffffff40;height:32px;width:100%}
 .collapsed .side-foot{display:none}
 .main{min-width:0}
 .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;height:64px;padding:0 28px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
