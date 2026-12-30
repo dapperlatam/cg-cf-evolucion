@@ -23,8 +23,8 @@ async function token() {
   return (await r.json()).access_token;
 }
 let cache = null;
-async function liveData() {
-  if (cache && Date.now() - cache.t < TTL) return cache.v;
+async function liveData(force) {
+  if (!force && cache && Date.now() - cache.t < TTL) return cache.v;
   const tk = await token();
   const qs = Object.values(TABS).map(n => 'ranges=' + encodeURIComponent(n)).join('&');
   const r = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values:batchGet?${qs}&valueRenderOption=FORMATTED_VALUE&dateTimeRenderOption=FORMATTED_STRING`, { headers: { Authorization: 'Bearer ' + tk } });
