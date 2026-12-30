@@ -5,5 +5,8 @@
   "scripts": {
     "dev": "NODE_ENV=development DASHBOARD_PASSWORD=${DASHBOARD_PASSWORD:-demo} node scripts/dev-server.js",
     "build-data": "python3 scripts/build_data.py"
+  },
+  "dependencies": {
+    "pg": "^8.11.0"
   }
 }
