@@ -36,3 +36,8 @@ El botón flotante ya existe. `api/chat.js` es un marcador de posición: ahí se
 `api/entities.js` ejecuta el conteo por país y la lista de entidades (explorador descargable) (entidades con actos administrativos y/o consultas públicas; las que no tienen registros no se cuentan) y lo cachea 1 hora. Variables de entorno en Vercel (todas tipo Secret):
 `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`. Opcional: `DB_CREDENTIALS` (el JSON completo del Secret Manager, alternativa a las cinco anteriores) y `DB_SSL=false` si la base no usa SSL.
 Sin credenciales el dashboard sigue funcionando y muestra las entidades de la hoja de fuentes.
+
+## Conexión en vivo con el Google Sheet
+`api/data.js` lee el Sheet directamente con la API de Google (solo lectura, cuenta de servicio) y guarda el resultado 5 minutos. El dashboard se refresca al volver a la pestaña. Si no hay credenciales o Google no responde, usa la copia de `data/data.json`.
+Variables (Secret): `GOOGLE_SERVICE_ACCOUNT_JSON` (el JSON completo de la cuenta de servicio) o bien `GOOGLE_CLIENT_EMAIL` + `GOOGLE_PRIVATE_KEY`. Opcionales: `SHEET_ID`, `SHEET_CACHE_SECONDS`.
+Pasos: habilitar *Google Sheets API* en el proyecto de GCP, crear la cuenta de servicio, y compartir el Sheet con su correo como **Lector**.
