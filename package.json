@@ -1,0 +1,9 @@
+{
+  "name": "dapper-fuentes-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "NODE_ENV=development DASHBOARD_PASSWORD=${DASHBOARD_PASSWORD:-demo} node scripts/dev-server.js",
+    "build-data": "python3 scripts/build_data.py"
+  }
+}
