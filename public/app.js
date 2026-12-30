@@ -44,8 +44,8 @@ async function loadEnt() {
 }
 
 /* ---------- auth ---------- */
-async function load() {
-  const r = await fetch('/api/data', { cache: 'no-store' });
+async function load(fresh) {
+  const r = await fetch('/api/data' + (fresh ? '?fresh=1' : ''), { cache: 'no-store' });
   if (r.status === 401) return false;
   D = await r.json(); derive(); lastLoad = Date.now(); return true;
 }
@@ -78,7 +78,11 @@ function applyLang() {
   $('#chatIn').placeholder = t('chat_ph');
   $('#logoutBtn').title = t('exit');
   $('#secTitle').textContent = secTitle();
-  if (D) $('#updated').innerHTML = D.live ? `<span class="live"></span>${t('live')}` : `${t('updated')} ${fmtDate(D.generated)}`;
+  if (D) {
+    const when = D.synced ? new Date(D.synced).toLocaleString(lang === 'en' ? 'en-US' : 'es-CO', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : fmtDate(D.generated);
+    $('#updated').innerHTML = `<div>${D.live ? '<span class="live"></span>' + t('live') : t('snapshot')}</div><div class="upd">${t('last_upd')}: ${when}</div><button class="btn ghost sm" id="refreshBtn">${t('refresh')}</button>`;
+    $('#refreshBtn').onclick = async e => { e.target.disabled = true; e.target.textContent = '…'; if (await load(true)) { applyLang(); renderCurrent(); } };
+  }
 }
 function setLang(l) { lang = l; localStorage.setItem('dp_lang', l); applyLang(); if (D) renderAll(); }
 $$('.seg button[data-l]').forEach(b => b.onclick = () => setLang(b.dataset.l));
