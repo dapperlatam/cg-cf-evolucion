@@ -36,7 +36,7 @@ es: {
   hist_title:'Historial de fallas por fuente', hist_sub:'Cuántas veces ha fallado cada fuente en el período seleccionado.', c_fails:'Fallas', c_active_now:'Activas', c_last:'Última falla', per_month:'Fallas por mes de inicio', per_month_sub:'Según la fecha de inicio registrada.', no_dates:'Aún no hay fechas de inicio registradas.', h_none_f:'No hay problemas con estos filtros.',
   ent_title:'Entidades únicas por país', ent_sub:'Entidades con al menos un registro en actos administrativos o consultas públicas, desde la base de datos de Dapper.', ent_off:'Aún no hay conexión con la base de datos. Mientras tanto se muestran las entidades de la hoja de fuentes.', ent_note_db:'Solo se cuentan las entidades con registros (actos administrativos o consultas públicas). Los porcentajes son sobre el total de entidades del país.', col_ent_total:'Entidades únicas', col_acts:'Con actos administrativos', col_cons:'Con consultas públicas', col_both:'Con ambos',
   ent_ex_title:'Explorador de entidades', ent_ex_sub:'Entidades con registros por país y tipo de contenido. Descarga la lista que estás viendo.', col_ent_name:'Entidad',
-  live:'En vivo desde el Sheet',
+  live:'En vivo desde el Sheet', snapshot:'Copia guardada (sin conexión al Sheet)', last_upd:'Última actualización', refresh:'Actualizar ahora',
   exit:'Salir'
 },
 en: {
@@ -76,7 +76,7 @@ en: {
   hist_title:'Failure history by source', hist_sub:'How many times each source has failed in the selected period.', c_fails:'Failures', c_active_now:'Active', c_last:'Last failure', per_month:'Failures by start month', per_month_sub:'Based on the recorded start date.', no_dates:'No start dates recorded yet.', h_none_f:'No problems match these filters.',
   ent_title:'Unique entities by country', ent_sub:'Entities with at least one record in administrative acts or public consultations, from Dapper’s database.', ent_off:'Not connected to the database yet. Meanwhile, entities from the sources sheet are shown.', ent_note_db:'Only entities with records (administrative acts or public consultations) are counted. Percentages are over the country’s total entities.', col_ent_total:'Unique entities', col_acts:'With administrative acts', col_cons:'With public consultations', col_both:'With both',
   ent_ex_title:'Entity explorer', ent_ex_sub:'Entities with records by country and content type. Download the list you are viewing.', col_ent_name:'Entity',
-  live:'Live from the Sheet',
+  live:'Live from the Sheet', snapshot:'Saved copy (not connected to the Sheet)', last_upd:'Last update', refresh:'Refresh now',
   exit:'Sign out'
 }};
 window.TYPE_EN = {'Proyectos de ley':'Bills','Agenda legislativa':'Legislative agenda','Actores legislativos':'Legislative actors','Votaciones':'Votes','Proposiciones':'Motions','Asistencia':'Attendance','Comisiones':'Committees','Gaceta':'Gazette','Transcripciones':'Transcripts','Canal de YouTube':'YouTube channel','Noticias del Congreso':'Congress news','Actos administrativos':'Administrative acts','Consultas públicas':'Public consultations','Actores de gobierno':'Government actors','Otro':'Other'};
