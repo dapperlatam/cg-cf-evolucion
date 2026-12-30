@@ -13,7 +13,7 @@
 <div id="login" class="login hidden">
   <form class="login-card" id="loginForm" autocomplete="on">
     <div class="login-tools"><div class="seg" id="loginLang"><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button></div></div>
-    <div class="wordmark">dapper<i>.</i></div>
+    <div class="login-logo"><img class="logo logo-light" src="/logo-dapper-horizontal.png" alt="Dapper"><img class="logo logo-dark" src="/logo-dapper-horizontal-white.png" alt="Dapper"></div>
     <h1 data-i="login_title"></h1>
     <p data-i="login_sub"></p>
     <label class="field"><span data-i="login_name"></span><input id="lgName" name="name" required maxlength="60" autocomplete="name"></label>
@@ -24,13 +24,7 @@
 </div>
 
 <div id="app" class="app hidden">
-  <aside class="sidebar">
-    <div class="wordmark">dapper<i>.</i></div>
-    <button class="nav active" data-sec="geo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-i="nav_geo"></span></button>
-    <button class="nav" data-sec="src"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span data-i="nav_src"></span></button>
-    <button class="nav" data-sec="health"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span data-i="nav_health"></span></button>
-    <div class="side-foot" id="updated"></div>
-  </aside>
+  <aside class="sidebar" id="sidebar"><div class="side-logo"><img class="full" src="/logo-dapper-horizontal-white.png" alt="Dapper"><img class="mini" src="/logo-dapper-icon-white.png" alt="Dapper"></div><div class="nav-group" data-line="pa"><div class="nav-title"><span data-i="line_pa"></span></div><button class="nav" data-line="pa" data-sec="geo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-i="nav_geo"></span></button><button class="nav" data-line="pa" data-sec="src"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span data-i="nav_src"></span></button><button class="nav" data-line="pa" data-sec="health"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span data-i="nav_health"></span></button></div><div class="nav-group" data-line="sec"><div class="nav-title"><span data-i="line_sec"></span></div><button class="nav" data-line="sec" data-sec="geo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-i="nav_geo"></span></button><button class="nav" data-line="sec" data-sec="src"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span data-i="nav_src"></span></button><button class="nav" data-line="sec" data-sec="health"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span data-i="nav_health"></span></button></div><div class="side-foot" id="updated"></div></aside><div class="backdrop" id="backdrop"></div>
   <div class="main">
     <header class="topbar">
       <button class="icon-btn" id="toggleSide" aria-label="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
